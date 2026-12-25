@@ -64,7 +64,7 @@ PRESETS = {
 }
 PRESET_HELP = {
     "Langsamer Server": "Voreinstellung: Die Langsamkeit sitzt am Server (jeder Start ist unabhängig langsam). Last 50 %, 5 % langsame Starts, 10 s Zusatzdauer.",
-    "Langsame Anfrage (Gegenfall)": "Die Langsamkeit liegt in der Anfrage selbst: Jeder Start derselben Anfrage ist gleich langsam. Eine Zweitkopie ändert dann keine Antwortzeit.",
+    "Langsame Anfrage (Gegenfall)": "Die Langsamkeit liegt in der Anfrage selbst: Jeder Start derselben Anfrage ist gleich langsam. „Zweitkopie auf freie Server“ (Abbruch ohne Zeit) ändert dann keine Antwortzeit gegenüber der gemeinsamen Warteschlange; für die anderen Regeln mit Zweitkopie gilt das nicht.",
     "Halb und halb": "Die Hälfte der Langsamkeit sitzt am Server, die Hälfte in der Anfrage. Reiter „Ursache und Zuteilung“.",
     "Hohe Last": "Last 80 % bei Ursache halb und halb: Die Leerlauf-Formel unterschätzt hier den Anteil über der Frist.",
     "Abbruch kostet Zeit": "Ein abgebrochener oder verdrängter Server ist noch 2 s belegt; Last 70 %, Ursache in der Anfrage. Reiter „Wo es nicht reicht“.",

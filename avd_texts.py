@@ -35,7 +35,7 @@ REGEL_TABELLE = """
 | sofort verdoppeln | redundancy | Zwei zufällige Server, beide beginnen; die erste fertige Kopie antwortet, die andere wird abgebrochen. |
 | verdoppeln nach Wartezeit τ | hedged requests | Die Zweitkopie startet erst, wenn nach τ keine Antwort da ist (Ziel zufällig oder die kürzere von zwei anderen Schlangen). |
 | Zweitkopie auf freie Server | work-conserving hedging (angelehnt) | Gemeinsame Schlange; ein freier Server ohne wartende Anfrage rechnet die älteste laufende Anfrage ein zweites Mal; eine neue Anfrage verdrängt die jüngste Zweitkopie. |
-| Neustart nach Wartezeit τ | cancel and retry | Gemeinsame Schlange; läuft eine Anfrage länger als τ und ist ein Server frei, wird sie abgebrochen und dort von vorn begonnen; höchstens einmal, nie zwei Kopien zugleich. |
+| Neustart nach Wartezeit τ | cancel and retry | Gemeinsame Schlange; geprüft wird nur einmal, τ nach Bearbeitungsbeginn: Ist die Anfrage dann noch nicht fertig und ein Server frei, wird sie abgebrochen und dort von vorn begonnen, sonst läuft sie weiter; nie zwei Kopien zugleich. |
 """
 
 REGEL_HINWEISE = """

@@ -6,8 +6,8 @@
 * `ereignis_zentral`, Modus "keine": gemeinsame Schlange, nur Originale (Gegenprobe der Rekursion, auch mit Serverpausen).
 * Modus "leer" („Zweitkopie auf freie Server“): ein freier Server, für den keine Anfrage wartet, rechnet die älteste laufende Anfrage ohne Zweitkopie
   ein zweites Mal; eine neue Anfrage verdrängt die jüngste Zweitkopie. Originale gehen immer vor.
-* Modus "umzug" („Neustart nach τ“): läuft eine Anfrage länger als τ und ist ein Server frei, wird sie abgebrochen und dort von vorn begonnen
-  (neu gezogene Verlangsamung); höchstens einmal je Anfrage, nie zwei Kopien zugleich.
+* Modus "umzug" („Neustart nach τ“): geprüft wird nur einmal, τ nach Bearbeitungsbeginn. Ist die Anfrage dann noch nicht fertig und ein Server frei,
+  wird sie abgebrochen und dort von vorn begonnen (neu gezogene Verlangsamung), sonst läuft sie weiter; nie zwei Kopien zugleich.
 
 Jeder neue Start auf einem Server zieht die Server-Verlangsamung neu, auch eine nach Verdrängung neu begonnene Zweitkopie (`neu_ziehen`).
 Rückgabe: (Antwortzeiten, belegte Serverzeit einschließlich abgebrochener Teilarbeit und Aufräumzeit, Zahl der Anfragen mit zweitem Start).

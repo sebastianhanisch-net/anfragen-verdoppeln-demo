@@ -103,6 +103,17 @@ st.html(kopf_css(dunkles_design()))
 with st.container(key="kopf"):
     st.title(f"🔁 {T.TITEL}")
 st.markdown(T.EINLEITUNG)
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zweimal-fragen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Dienst im Internet hat viele Rechner, die alle dieselben Anfragen beantworten können. Manche Antworten dauern ungewöhnlich lange. Man kann eine Anfrage an zwei Rechner geben und die schnellere Antwort nehmen. Das hilft, wenn ein **Rechner** gerade hängt, denn der zweite ist vermutlich nicht betroffen. Es hilft nicht, wenn die **Anfrage selbst** aufwendig ist, denn dann braucht auch der zweite lange. Außerdem kostet die Kopie Rechenzeit. Die Demo vergleicht deshalb verschiedene Regeln, auch das Abbrechen und neu Anfangen, und zeigt, wie das Urteil von der Ursache, von der gemessenen Größe und vom Vergleichsgegner abhängt. Alle Daten sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/zweimal-fragen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Szenario zu teilen.")
 
 load_permalink_settings()
@@ -325,6 +336,29 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
         st.caption("Bei einem instabilen Lauf (Last der Schlange ab 1) ist das Mittel der Simulation vom Ende des Laufs abhängig und kein Vergleichswert.")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zweimal-fragen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ gleiche Server, die Last $\rho$, die Verteilung der Bearbeitungsdauer (Anteil $p$ langsamer Starts, Ursache $\alpha$), die Frist $F$, die Wartezeit $\tau$ und die Abbruchzeit $z$. Gesucht sind für jede Regel der Anteil der Antworten über der Frist, das Mittel, das 99-%-Quantil und die Rechenzeit.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Server |
+| $\rho$ | Last: Ankunftsrate mal mittlere Dauer eines Starts, geteilt durch $n$ |
+| $X$ | Grunddauer der Anfrage, bei jedem Start gleich |
+| $D$, $I$ | Zusatzdauer und Kennzeichen „dieser Start ist langsam“ |
+| $p$ | Wahrscheinlichkeit, dass ein Start langsam ist |
+| $\alpha$ | Anteil der Langsamkeit am Server (0 in der Anfrage, 1 am Server) |
+| $h$, $s$ | Anteil selbst langsamer Anfragen und Wahrscheinlichkeit eines langsamen Starts einer sonst schnellen Anfrage |
+| $F$ | Frist (Messschwelle) |
+| $\tau$ | Wartezeit bis zur Zweitkopie oder zum Neustart |
+| $z$ | Zeit, die ein abgebrochener Server noch belegt bleibt |
+| $m$ | Teilanfragen je Nutzeranfrage |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/zweimal-fragen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATHE_LESEHILFE)
     for titel_, formel_ in T.MATHE_BLOECKE:
         st.markdown(f"*{titel_}*")
